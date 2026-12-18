@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PARADOX 時間悖論</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <!-- opponent bar -->
+  <header id="oppBar">
+    <div class="fighter" id="oppFighter">
+      <div class="avatar opp">🌀</div>
+      <div class="fmeta">
+        <div class="fname" id="oppName">悖論守衛</div>
+        <div class="lifebar"><div class="lifefill opp" id="oppLifeFill"></div><span class="lifenum" id="oppLifeNum">20</span></div>
+      </div>
+    </div>
+    <div id="oppHand" aria-label="opponent hand"></div>
+    <div class="hudbox"><span class="lbl">回合</span><span class="big" id="loopNum">1</span></div>
+  </header>
+
+  <!-- stage -->
+  <main id="stage">
+    <div id="ringWrap">
+      <svg id="ringSvg" viewBox="0 0 640 640" aria-hidden="true">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="#e8b93e"></path>
+          </marker>
+        </defs>
+        <circle id="ringTrack" cx="320" cy="320" r="238"></circle>
+        <g id="arcs"></g>
+        <circle id="cursorDot" r="11" cx="-50" cy="-50"></circle>
+      </svg>
+      <div id="slots"></div>
+      <div id="centerHud">
+        <div id="phaseLabel">放置</div>
+        <div id="scoreLine"><span id="scoreP" class="scoreP">0</span><span class="vs">:</span><span id="scoreO" class="scoreO">0</span></div>
+        <div id="centerHint">選牌 → 放上時間環</div>
+      </div>
+      <div id="floaters"></div>
+    </div>
+  </main>
+
+  <!-- player bar -->
+  <footer id="playerBar">
+    <div class="fighter" id="playerFighter">
+      <div class="avatar you">⏳</div>
+      <div class="fmeta">
+        <div class="fname">時之旅人</div>
+        <div class="lifebar"><div class="lifefill you" id="playerLifeFill"></div><span class="lifenum" id="playerLifeNum">20</span></div>
+        <div id="sandPips" aria-label="sand"></div>
+      </div>
+    </div>
+    <div id="hand" aria-label="your hand"></div>
+    <div id="controls">
+      <button id="phaseBtn" class="bigbtn">運行 ▶</button>
+      <button id="passBtn" class="ghostbtn">跳過放置</button>
+    </div>
+  </footer>
+
+  <div id="toast"></div>
+
+  <!-- title screen -->
+  <section id="titleScr" class="overlay show">
+    <div class="panel">
+      <h1 class="gametitle">PARADOX</h1>
+      <div class="subtitle">時 間 悖 論</div>
+      <p class="tagline">把事件放上時間環，讓因果自己打架。</p>
+      <div class="howto">
+        <div><span>🃏</span>放置事件</div>
+        <div><span>↻</span>時間運行</div>
+        <div><span>⚓</span>干預悖論</div>
+        <div><span>⏳</span>高分傷敵</div>
+      </div>
+      <button id="playBtn" class="bigbtn wide">開始對決</button>
+      <div id="levelGrid"></div>
+    </div>
+  </section>
+
+  <!-- end screens -->
+  <section id="winScr" class="overlay">
+    <div class="panel">
+      <div class="endicon">🏆</div>
+      <h2 class="endtitle win">時間歸你</h2>
+      <p class="endsub" id="winSub">悖論守衛消散了</p>
+      <button id="nextLvBtn" class="bigbtn wide">下一關</button>
+      <button id="winHomeBtn" class="ghostbtn wide">回主選單</button>
+    </div>
+  </section>
+  <section id="loseScr" class="overlay">
+    <div class="panel">
+      <div class="endicon">🌑</div>
+      <h2 class="endtitle lose">被悖論吞沒</h2>
+      <p class="endsub" id="loseSub">你的因果鏈斷了</p>
+      <button id="retryBtn" class="bigbtn wide">再試一次</button>
+      <button id="loseHomeBtn" class="ghostbtn wide">回主選單</button>
+    </div>
+  </section>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
